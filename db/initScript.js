@@ -19,19 +19,34 @@ async function main() {
         passwordHash,
         email: "david@david.com",
       },
+      {
+        username: "john",
+        passwordHash,
+        email: "john@john.com",
+      },
     ],
   });
   console.log(users);
   const messages = await prisma.message.createManyAndReturn({
     data: [
       {
-        content: "Hi",
+        content: "Hi david!",
         senderId: users[0].id,
         receiverId: users[1].id,
       },
       {
-        content: "Hewo",
+        content: "Hewo user!",
         senderId: users[1].id,
+        receiverId: users[0].id,
+      },
+      {
+        content: "Hi john!",
+        senderId: users[0].id,
+        receiverId: users[2].id,
+      },
+      {
+        content: "Hey there user!",
+        senderId: users[2].id,
         receiverId: users[0].id,
       },
     ],

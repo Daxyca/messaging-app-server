@@ -40,6 +40,8 @@ model Message {
   receiver   User     @relation("receiver", fields: [receiverId], references: [id])
   receiverId String
   createdAt  DateTime @default(now())
+
+  @@index([createdAt, id])
 }
 
 model Profile {

@@ -4,4 +4,5 @@ import * as messagesController from "../controllers/messagesController.js";
 export const messagesRouter = Router();
 
 messagesRouter.get("/", messagesController.messagesGet);
-messagesRouter.post("/", messagesController.messagesPost);
+messagesRouter.get("/:userId", messagesController.messagesByUserGet);
+messagesRouter.post("/:userId", messagesController.messagesByUserPost);

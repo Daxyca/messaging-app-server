@@ -35,13 +35,13 @@ Profile { id, userId, displayName?, firstName?, lastName?, birthDate?, bio?, sex
 |              | POST   | /api/auth/login       | Log in                                          | X             |
 |              | GET    | /api/auth/login       | Re-fetch user info                              | X             |
 | **Messages** |
-|              | GET    | /api/messages         | See current user's messages                     | Yes           |
+|              | GET    | /api/messages         | Get current user's messages                     | Yes           |
 |              | GET    | /api/messages/:userId | Get messages received from specific user        | Yes           |
 |              | POST   | /api/messages/:userId | Send message from current user to specific user | Yes           |
 | **Profile**  |
-|              | GET    | /api/profile          | See current user profile                        | Yes           |
+|              | GET    | /api/profile          | Get current user profile                        | Yes           |
 |              | PATCH  | /api/profile          | Update current user profile                     | Yes           |
-|              | GET    | /api/profile/:userId  | See specific user profile                       | Yes           |
+|              | GET    | /api/profile/:userId  | Get specific user profile                       | Yes           |
 
 ## 5. Architecture & Tech Stack
 

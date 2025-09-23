@@ -38,7 +38,7 @@ export function authLogoutDelete(req, res, next) {
   }
   req.logout((err) => {
     if (err) {
-      console.error(err);
+      // console.error(err);
       res.json({ logout: false, message: "Already logged out!" });
     } else {
       res.json({ logout: true, message: "Logged out successfully!" });
