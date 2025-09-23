@@ -37,8 +37,9 @@ Profile { id, userId, displayName?, firstName?, lastName?, birthDate?, bio?, sex
 |              | GET    | /api/messages      | See current user's messages | Yes           |
 |              | POST   | /api/messages      | Create a new message        | Yes           |
 | **Profile**  |
+|              | GET    | /api/profile       | See current user profile    | Yes           |
 |              | PATCH  | /api/profile       | Update profile              | Yes           |
-|              | GET    | /api/profile?id=id | See user profile            | Yes           |
+|              | GET    | /api/profile?id=id | See specific user profile   | Yes           |
 
 ## 5. Architecture & Tech Stack
 
