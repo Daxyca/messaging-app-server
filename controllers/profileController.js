@@ -9,4 +9,8 @@ export async function profileGet(req, res) {
   res.json({ get: true, profile });
 }
 
-export async function profilePost() {}
+export async function profilePatch(req, res) {
+  req.body.birthDate = new Date(req.body.birthDate);
+  const profile = await profileQueries.updateProfile(req.user.id, req.body);
+  res.json({ update: true, message: "Profile updated successfully.", profile });
+}

@@ -22,3 +22,20 @@ export async function createProfile(userId, profile = {}) {
     },
   });
 }
+
+export async function updateProfile(userId, profile = {}) {
+  return await prisma.profile.update({
+    where: {
+      userId,
+    },
+    data: {
+      displayName: profile.displayName,
+      firstName: profile.firstName,
+      lastName: profile.lastName,
+      birthDate: profile.birthDate,
+      bio: profile.bio,
+      sexAtBirth: profile.sexAtBirth,
+      location: profile.location,
+    },
+  });
+}

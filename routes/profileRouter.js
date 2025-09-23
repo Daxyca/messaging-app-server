@@ -4,4 +4,4 @@ import * as profileController from "../controllers/profileController.js";
 export const profileRouter = Router();
 
 profileRouter.get("/", profileController.profileGet);
-profileRouter.post("/", profileController.profilePost);
+profileRouter.patch("/", profileController.profilePatch);

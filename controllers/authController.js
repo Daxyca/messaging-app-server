@@ -7,7 +7,9 @@ export async function authRegisterPost(req, res) {
   const { username, email, password } = req.body;
   const passwordHash = await bcrypt.hash(password, 10);
   const user = await authQueries.createUser(username, passwordHash, email);
-  const profile = await profileQueries.createProfile(user.id);
+  const profile = await profileQueries.createProfile(user.id, {
+    displayName: user.username,
+  });
   res.json({ register: true, user });
 }
 
