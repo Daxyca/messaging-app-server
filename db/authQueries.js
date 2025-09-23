@@ -15,8 +15,18 @@ export async function getUserForLocalStrategy(username) {
     where: {
       username,
     },
-    include: {
+    select: {
+      id: true,
+      username: true,
       passwordHash: true,
+    },
+  });
+}
+
+export async function getUserById(id) {
+  return await prisma.user.findFirst({
+    where: {
+      id,
     },
   });
 }
