@@ -29,7 +29,7 @@ model User {
   createdAt        DateTime  @default(now())
   messagesSent     Message[] @relation("sender")
   messagesReceived Message[] @relation("receiver")
-  profile          Profile[]
+  profile          Profile?
 }
 
 model Message {
@@ -47,12 +47,12 @@ model Message {
 model Profile {
   id          String    @id @default(cuid())
   user        User      @relation(fields: [userId], references: [id])
-  userId      String
+  userId      String    @unique
   displayName String?
   firstName   String?
   lastName    String?
   birthDate   DateTime?
   bio         String?
-  sexAtBirth  String?
+  sexAtBirth  String?   @db.VarChar(1)
   location    String?
 }

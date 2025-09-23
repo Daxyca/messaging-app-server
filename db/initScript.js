@@ -52,14 +52,20 @@ async function main() {
     ],
   });
   console.log(messages);
-  console.log("Database reset.");
-  const userId = users[0].id;
-  const getMessages = await prisma.message.findMany({
-    where: {
-      OR: [{ senderId: userId }, { receiverId: userId }],
+  const profile = await prisma.profile.create({
+    data: {
+      userId: users[0].id,
+      displayName: "The User",
+      firstName: "User",
+      lastName: "Name",
+      birthDate: new Date(),
+      bio: "I'm a user.",
+      sexAtBirth: "M",
+      location: "US",
     },
   });
-  console.log(getMessages);
+  console.log(profile);
+  console.log("Database reset.");
 }
 
 main();

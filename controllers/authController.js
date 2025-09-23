@@ -1,12 +1,14 @@
 import * as authQueries from "../db/authQueries.js";
 import passport from "passport";
 import bcrypt from "bcryptjs";
+import * as profileQueries from "../db/profileQueries.js";
 
 export async function authRegisterPost(req, res) {
   const { username, email, password } = req.body;
   const passwordHash = await bcrypt.hash(password, 10);
   const user = await authQueries.createUser(username, passwordHash, email);
-  res.json(user);
+  const profile = await profileQueries.createProfile(user.id);
+  res.json({ register: true, user });
 }
 
 export function authLoginGet(req, res) {
