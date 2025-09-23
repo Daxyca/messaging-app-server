@@ -9,7 +9,7 @@ const strategy = new LocalStrategy(async (username, password, done) => {
     if (!user) {
       return done(null, false);
     }
-    const isValid = await bcrypt.compare(password, user.password);
+    const isValid = await bcrypt.compare(password, user.passwordHash);
     if (isValid === true) {
       return done(null, { id: user.id, username: user.username });
     } else {
