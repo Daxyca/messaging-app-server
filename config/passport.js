@@ -9,7 +9,6 @@ const strategy = new LocalStrategy(async (username, password, done) => {
     if (!user) {
       return done(null, false);
     }
-    console.log(user);
     const isValid = await bcrypt.compare(password, user.passwordHash);
     if (isValid === true) {
       return done(null, { id: user.id, username: user.username });
@@ -22,13 +21,11 @@ const strategy = new LocalStrategy(async (username, password, done) => {
 });
 
 passport.serializeUser((user, done) => {
-  console.log(`Serialize user`);
   done(null, user.id);
 });
 
 passport.deserializeUser(async (id, done) => {
   try {
-    console.log(`Deserialize user`);
     const user = await getUserById(id);
     done(null, user);
   } catch (err) {

@@ -2,18 +2,49 @@ import prisma from "./prisma.js";
 import bcrypt from "bcryptjs";
 
 async function main() {
+  await prisma.session.deleteMany();
   await prisma.message.deleteMany();
   await prisma.profile.deleteMany();
   await prisma.user.deleteMany();
   const passwordHash = await bcrypt.hash("123", 10);
-  const user = await prisma.user.create({
-    data: {
-      username: "user",
-      passwordHash,
-      email: "user@user.com",
+  const users = await prisma.user.createManyAndReturn({
+    data: [
+      {
+        username: "user",
+        passwordHash,
+        email: "user@user.com",
+      },
+      {
+        username: "david",
+        passwordHash,
+        email: "david@david.com",
+      },
+    ],
+  });
+  console.log(users);
+  const messages = await prisma.message.createManyAndReturn({
+    data: [
+      {
+        content: "Hi",
+        senderId: users[0].id,
+        receiverId: users[1].id,
+      },
+      {
+        content: "Hewo",
+        senderId: users[1].id,
+        receiverId: users[0].id,
+      },
+    ],
+  });
+  console.log(messages);
+  console.log("Database reset.");
+  const userId = users[0].id;
+  const getMessages = await prisma.message.findMany({
+    where: {
+      OR: [{ senderId: userId }, { receiverId: userId }],
     },
   });
-  console.log("Database reset.");
+  console.log(getMessages);
 }
 
 main();

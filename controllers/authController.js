@@ -9,15 +9,47 @@ export async function authRegisterPost(req, res) {
   res.json(user);
 }
 
+export function authLoginGet(req, res) {
+  if (req.isAuthenticated()) {
+    res.json({ user: { id: req.user.id, username: req.user.username } });
+  } else {
+    res.json({ user: null });
+  }
+}
+
 export function authLoginPost(req, res, next) {
   passport.authenticate("local", (err, user, info, status) => {
     if (err) return next(err);
     if (!user) {
-      return res.status(401).json({ login: false, message: info.message });
+      return res
+        .status(401)
+        .json({ login: false, message: "Wrong credentials!" });
     }
     req.login(user, (err) => {
       if (err) return next(err);
       res.json({ login: true, message: "Logged in successfully!", user });
     });
   })(req, res, next);
+}
+
+export function authLogoutDelete(req, res, next) {
+  if (!req.user) {
+    return res.json({ logout: false, message: "Already logged out." });
+  }
+  req.logout((err) => {
+    if (err) {
+      console.error(err);
+      res.json({ logout: false, message: "Already logged out!" });
+    } else {
+      res.json({ logout: true, message: "Logged out successfully!" });
+    }
+  });
+}
+
+export function isAuth(req, res, next) {
+  if (req.isAuthenticated()) {
+    next();
+  } else {
+    return res.sendStatus(401);
+  }
 }
